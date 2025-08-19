@@ -3,10 +3,13 @@ import os, glob, json
 from collections import defaultdict
 import torch
 import cv2
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ====== 설정 ======
 MODEL_PATH  = "yolov8n.pt"   
-SOURCE_DIR  = "/Users/haxxn/Desktop/YOLO/data/test"
+SOURCE_DIR = os.getenv('MY_DIR')
 OUT_ROOT    = "runs/test"
 CONF        = 0.25            # 높일수록(0.4~0.6) 속도↑/중복↓ 가능(미검출↑)
 VID_STRIDE  = 2              # 1=모든 프레임, 2~5로 올리면 빨라짐
